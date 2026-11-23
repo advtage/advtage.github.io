@@ -223,14 +223,12 @@ function renderRelease(release, isLatest) {
   const published = formatDate(release.published_at || release.created_at);
   const notesText = cleanReleaseNotes(release.body || "");
   const classified = classifyAssets(release.assets);
-  const badges = [];
-
-  if (isLatest) badges.push('<span class="release__badge release__badge--latest">Latest</span>');
-  if (release.prerelease) {
-    badges.push('<span class="release__badge release__badge--pre">Pre-release</span>');
-  }
 
   const metaParts = [];
+  if (isLatest) metaParts.push('<span class="release__flag release__flag--latest">Latest</span>');
+  if (release.prerelease) {
+    metaParts.push('<span class="release__flag">Pre-release</span>');
+  }
   if (published) {
     metaParts.push(
       `<time datetime="${escapeHtml(release.published_at || release.created_at)}">${escapeHtml(published)}</time>`
@@ -261,7 +259,6 @@ function renderRelease(release, isLatest) {
         <div class="release__titles">
           <h2 class="release__title">${title}</h2>
           <p class="release__meta">${metaParts.join('<span class="mid" aria-hidden="true">•</span>')}</p>
-          ${badges.length ? `<div class="release__badges">${badges.join("")}</div>` : ""}
         </div>
         <div class="release__actions">
           ${downloads}
