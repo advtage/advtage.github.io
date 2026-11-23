@@ -204,7 +204,7 @@ function renderDownloads(classified) {
       const buttons = items
         .map(({ label: option, asset, family: f }) => {
           const icon = OS_ICONS[f] || "";
-          return `<a class="btn btn--download" href="${escapeHtml(asset.browser_download_url)}">${icon}<span class="btn__label">${escapeHtml(option)}</span></a>`;
+          return `<a class="btn btn--download" href="${escapeHtml(asset.browser_download_url)}" aria-label="Download for ${escapeHtml(FAMILY_LABELS[f] || f)} (${escapeHtml(option)})">${icon}<span class="btn__label">${escapeHtml(option)}</span></a>`;
         })
         .join("");
       return `<section class="dl-section" data-os="${family}" aria-label="${escapeHtml(label)}">

@@ -63,7 +63,7 @@ function classifyAssets(assets) {
 
 function downloadButtonHtml(href, label, family) {
   const icon = OS_ICONS[family] || "";
-  return `<a class="btn btn--download" href="${href}">${icon}<span class="btn__label">${label}</span></a>`;
+  return `<a class="btn btn--download" href="${href}" aria-label="Download for ${FAMILY_LABELS[family] || family} (${label})">${icon}<span class="btn__label">${label}</span></a>`;
 }
 
 function groupByFamily(classified) {
@@ -79,7 +79,7 @@ function renderDownloadButtons(classified) {
   if (!root) return;
 
   if (!classified.length) {
-    root.innerHTML = `<a class="btn" id="download-btn" href="${RELEASES_LATEST}">Download latest release</a>`;
+    root.innerHTML = `<a class="btn" id="download-btn" href="${RELEASES_LATEST}">Download the latest release</a>`;
     return;
   }
 
