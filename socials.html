@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/adv-die.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/adv-die.png" />
   <meta name="color-scheme" content="dark light" />
-  <script>(function(){try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
+  <script>(function(){document.documentElement.classList.add("js");try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="page-socials">

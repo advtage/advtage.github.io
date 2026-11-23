@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/adv-die.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/adv-die.png" />
   <meta name="color-scheme" content="dark light" />
-  <script>(function(){try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
+  <script>(function(){document.documentElement.classList.add("js");try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -63,15 +63,21 @@
 
           <div class="actions">
             <div class="dl-row" id="download-row">
-              <a class="btn" id="download-btn" href="https://github.com/advtage/advtage.github.io/releases/latest">
+              <a class="btn nojs-only" id="download-btn" href="https://github.com/advtage/advtage.github.io/releases/latest">
                 Download the latest release
               </a>
+              <div class="dl-skel js-only" aria-hidden="true">
+                <div class="dl-section"><span class="skel skel--label"></span><div class="skel-row"><span class="skel skel--btn"></span></div></div>
+                <div class="dl-section"><span class="skel skel--label"></span><div class="skel-row"><span class="skel skel--btn"></span><span class="skel skel--btn"></span></div></div>
+                <div class="dl-section"><span class="skel skel--label"></span><div class="skel-row"><span class="skel skel--btn"></span><span class="skel skel--btn"></span></div></div>
+              </div>
             </div>
           </div>
 
-          <p class="version" id="version-line">Fetching latest version…</p>
+          <p class="version" id="version-line"><span class="skel skel--line js-only" aria-hidden="true"></span><span class="sr-only">Checking GitHub for the latest version</span></p>
+          <noscript><p class="state-msg">Scripts are turned off, so this page can't list the installers for each system. <a href="https://github.com/advtage/advtage.github.io/releases/latest">Open the latest release on GitHub</a> and pick the file for your computer.</p></noscript>
           <p class="fine">Installs to your user account <span class="mid">•</span> <a class="fine__link" href="releases.html">Older versions and patch notes</a></p>
-          <p class="fine fine--caveat" id="mac-caveat" hidden>
+          <p class="fine fine--caveat" id="mac-caveat">
             Mac builds are unsigned (not Apple Developer ID signed or notarized).
             First launch may need right-click → Open, or allow in System Settings → Privacy &amp; Security.
           </p>

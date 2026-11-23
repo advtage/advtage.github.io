@@ -59,6 +59,39 @@ function escapeHtml(value) {
     .replace(/'/g, "&#39;");
 }
 
+function rateLimitInfo(res) {
+  if (res.status !== 403 && res.status !== 429) return null;
+  if (
+    res.headers.get("x-ratelimit-remaining") !== "0" &&
+    res.status !== 429
+  ) {
+    return null;
+  }
+  let resetText = "";
+  const reset = res.headers.get("x-ratelimit-reset");
+  if (reset) {
+    const sec = Number(reset);
+    if (!Number.isNaN(sec)) {
+      resetText = new Date(sec * 1000).toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit",
+      });
+    }
+  } else {
+    const retryAfter = res.headers.get("retry-after");
+    if (retryAfter) {
+      const sec = Number(retryAfter);
+      if (!Number.isNaN(sec)) {
+        resetText = new Date(Date.now() + sec * 1000).toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit",
+        });
+      }
+    }
+  }
+  return { resetText };
+}
+
 function formatVersion(tagName, fallbackName) {
   const fromTag = (tagName || "").replace(/^app-v/, "");
   if (fromTag) return fromTag;
@@ -196,7 +229,7 @@ function groupByFamily(classified) {
 
 function renderDownloads(classified) {
   if (!classified.length) {
-    return `<p class="release__downloads-empty">No installer assets attached.</p>`;
+    return `<p class="release__downloads-empty">This release has no installers attached.</p>`;
   }
 
   const sections = groupByFamily(classified)
@@ -251,7 +284,7 @@ function renderRelease(release, isLatest) {
   const downloads = renderDownloads(classified);
   const githubFallback = classified.length
     ? ""
-    : `<a class="actions__alt" href="${escapeHtml(release.html_url)}" target="_blank" rel="noopener noreferrer">View on GitHub</a>`;
+    : `<a class="actions__alt" href="${escapeHtml(release.html_url)}" target="_blank" rel="noopener noreferrer">See this release's files on GitHub</a>`;
 
   return `
     <article class="release">
@@ -277,14 +310,20 @@ async function loadReleases() {
     const res = await fetch(RELEASES_API, {
       headers: { Accept: "application/vnd.github+json" },
     });
-    if (!res.ok) throw new Error(`release fetch failed (${res.status})`);
+    if (!res.ok) {
+      const rl = rateLimitInfo(res);
+      const e = new Error(`release fetch failed (${res.status})`);
+      e.kind = rl ? "rate" : "http";
+      e.resetText = rl ? rl.resetText : "";
+      throw e;
+    }
 
     const releases = (await res.json()).filter((release) => !release.draft);
     if (!releases.length) {
       root.innerHTML = `
-        <p class="releases__status">No public releases yet.</p>
+        <p class="releases__status">No public releases yet. Check back soon, or watch the GitHub page for the first build.</p>
         <p class="releases__fallback">
-          <a class="actions__alt" href="${RELEASES_GITHUB}" target="_blank" rel="noopener noreferrer">Open GitHub releases</a>
+          <a class="actions__alt" href="${RELEASES_GITHUB}" target="_blank" rel="noopener noreferrer">Browse every release on GitHub</a>
         </p>
       `;
       return;
@@ -299,10 +338,13 @@ async function loadReleases() {
       .join("");
   } catch (err) {
     console.warn(err);
+    const message = err && err.kind === "rate"
+      ? `<p class="releases__status releases__status--error">GitHub's limit on API requests from your network has been reached${err.resetText ? `; it resets at ${escapeHtml(err.resetText)}` : ""}. The list will load again after that.</p>`
+      : `<p class="releases__status releases__status--error">Couldn't reach GitHub to load the release list. Check your connection and reload the page.</p>`;
     root.innerHTML = `
-      <p class="releases__status releases__status--error">Could not load releases right now.</p>
+      ${message}
       <p class="releases__fallback">
-        <a class="actions__alt" href="${RELEASES_GITHUB}" target="_blank" rel="noopener noreferrer">Open GitHub releases</a>
+        <a class="actions__alt" href="${RELEASES_GITHUB}" target="_blank" rel="noopener noreferrer">Browse every release on GitHub</a>
       </p>
     `;
   }

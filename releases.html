@@ -12,7 +12,7 @@
   <link rel="icon" href="assets/adv-die.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/adv-die.png" />
   <meta name="color-scheme" content="dark light" />
-  <script>(function(){try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
+  <script>(function(){document.documentElement.classList.add("js");try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -67,7 +67,13 @@
 
     <section class="releases" aria-label="Release list">
       <div class="releases__in" id="releases-list" role="status" aria-live="polite">
-        <p class="releases__status">Loading releases…</p>
+        <p class="sr-only js-only">Loading releases from GitHub</p>
+        <div class="js-only" aria-hidden="true">
+          <div class="release--skel"><span class="skel skel--title"></span><span class="skel skel--meta"></span><div class="skel-row" style="margin-top:1rem"><span class="skel skel--btn"></span><span class="skel skel--btn"></span><span class="skel skel--btn"></span></div><span class="skel skel--note"></span><span class="skel skel--note"></span></div>
+          <div class="release--skel"><span class="skel skel--title"></span><span class="skel skel--meta"></span><div class="skel-row" style="margin-top:1rem"><span class="skel skel--btn"></span><span class="skel skel--btn"></span><span class="skel skel--btn"></span></div><span class="skel skel--note"></span><span class="skel skel--note"></span></div>
+          <div class="release--skel"><span class="skel skel--title"></span><span class="skel skel--meta"></span><div class="skel-row" style="margin-top:1rem"><span class="skel skel--btn"></span><span class="skel skel--btn"></span><span class="skel skel--btn"></span></div><span class="skel skel--note"></span><span class="skel skel--note"></span></div>
+        </div>
+        <noscript><p class="releases__status">Scripts are turned off, so the release list can't load here. <a class="actions__alt" href="https://github.com/advtage/advtage.github.io/releases">Browse every release on GitHub</a>.</p></noscript>
       </div>
     </section>
   </main>

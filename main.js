@@ -2,6 +2,8 @@ const RELEASES_API =
   "https://api.github.com/repos/advtage/advtage.github.io/releases/latest";
 const RELEASES_LATEST =
   "https://github.com/advtage/advtage.github.io/releases/latest";
+const RELEASES_PAGE =
+  "https://github.com/advtage/advtage.github.io/releases";
 const SIG_RE = /\.sig$/i;
 const OS_ICONS = window.ADVTAGE_OS_ICONS || {};
 
@@ -98,6 +100,44 @@ function renderDownloadButtons(classified) {
     .join("");
 }
 
+function rateLimitInfo(res) {
+  if (res.status !== 403 && res.status !== 429) return null;
+  if (
+    res.headers.get("x-ratelimit-remaining") !== "0" &&
+    res.status !== 429
+  ) {
+    return null;
+  }
+  let resetText = "";
+  const reset = res.headers.get("x-ratelimit-reset");
+  if (reset) {
+    const sec = Number(reset);
+    if (!Number.isNaN(sec)) {
+      resetText = new Date(sec * 1000).toLocaleTimeString([], {
+        hour: "numeric",
+        minute: "2-digit",
+      });
+    }
+  } else {
+    const retryAfter = res.headers.get("retry-after");
+    if (retryAfter) {
+      const sec = Number(retryAfter);
+      if (!Number.isNaN(sec)) {
+        resetText = new Date(Date.now() + sec * 1000).toLocaleTimeString([], {
+          hour: "numeric",
+          minute: "2-digit",
+        });
+      }
+    }
+  }
+  return { resetText };
+}
+
+function FetchError(kind, resetText) {
+  this.kind = kind;
+  this.resetText = resetText || "";
+}
+
 async function wireDownload() {
   const versionLine = document.getElementById("version-line");
   const caveat = document.getElementById("mac-caveat");
@@ -105,10 +145,22 @@ async function wireDownload() {
     const res = await fetch(RELEASES_API, {
       headers: { Accept: "application/vnd.github+json" },
     });
-    if (!res.ok) throw new Error("release fetch failed");
+    if (!res.ok) {
+      const rl = rateLimitInfo(res);
+      throw rl ? new FetchError("rate", rl.resetText) : new FetchError("http");
+    }
     const data = await res.json();
     const classified = classifyAssets(data.assets);
     const version = (data.tag_name || "").replace(/^app-v/, "") || data.name || "";
+
+    if (!classified.length) {
+      renderDownloadButtons([]);
+      const safeVersion = String(version).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+      versionLine.innerHTML = `<span class="state-msg">Latest: v${safeVersion} has no installers attached yet. <a href="${RELEASES_PAGE}">See all releases on GitHub</a>.</span>`;
+      if (caveat) caveat.hidden = true;
+      return;
+    }
+
     const hasMac = classified.some((c) => c.family === "mac");
     const bits = [];
     if (classified.some((c) => c.family === "windows")) bits.push("Windows");
@@ -127,8 +179,12 @@ async function wireDownload() {
   } catch (err) {
     console.warn(err);
     renderDownloadButtons([]);
-    versionLine.textContent = "Open latest release on GitHub";
-    if (caveat) caveat.hidden = true;
+    // Keep the Mac caveat visible: visitors may still download a Mac build from GitHub.
+    if (err && err.kind === "rate") {
+      versionLine.innerHTML = `<span class="state-msg">GitHub's limit on API requests from your network has been reached${err.resetText ? `; it resets at ${err.resetText}` : ""}, so the installer list can't load right now. <a href="${RELEASES_LATEST}">Open the latest release on GitHub</a> to download directly.</span>`;
+    } else {
+      versionLine.innerHTML = `<span class="state-msg">Couldn't reach GitHub to list the installers. Check your connection and reload, or <a href="${RELEASES_LATEST}">open the latest release on GitHub</a>.</span>`;
+    }
   }
 }
 
