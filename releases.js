@@ -47,6 +47,10 @@ const FAMILY_LABELS = {
 
 const BOILERPLATE_PARA_RE =
   /^\s*Auto-built from private source\b[^\n]*(?:\n(?![#\-*]|\d+\.)[^\n]*)*/i;
+const HEADING_RE = /^(#{1,6})\s+(.*)$/;
+const GATEKEEPER_HEADING_RE = /macOS\s+Gatekeeper/i;
+const MAC_INSTALL_NOTE =
+  "Unsigned build. First launch: right-click → Open, or allow it in System Settings → Privacy & Security.";
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
@@ -124,6 +128,53 @@ function classifyAssets(assets) {
   return found;
 }
 
+function stripMacGatekeeperSections(text) {
+  const lines = text.split("\n");
+  const kept = [];
+  let skipping = false;
+  for (const line of lines) {
+    const heading = HEADING_RE.exec(line);
+    if (heading) {
+      if (GATEKEEPER_HEADING_RE.test(heading[2])) {
+        skipping = true;
+        continue;
+      }
+      skipping = false;
+      kept.push(line);
+      continue;
+    }
+    if (!skipping) kept.push(line);
+  }
+  return kept.join("\n");
+}
+
+function isMacInstallBoilerplate(block) {
+  const trimmed = block.trim();
+  if (!trimmed) return false;
+  // Only free-standing paragraphs; leave headings, lists, quotes, and rules alone.
+  if (/^(#{1,6}\s|[-*+]\s|\d+\.\s|>|```|---)/.test(trimmed)) return false;
+
+  const lower = trimmed.toLowerCase();
+  const mentionsUnsigned = /\bunsigned\b/.test(lower);
+  const mentionsNotarized = /\bnotari[sz]ed\b/.test(lower);
+  const mentionsPrivacy = /privacy\s*(?:&|and)\s*security|system settings/.test(lower);
+  const mentionsRightClick = /right-click\s*(?:→|->|>)\s*open/.test(lower);
+  const installContext = /first launch|first open|may require|may need|install/.test(lower);
+
+  return (
+    (mentionsUnsigned && mentionsNotarized) ||
+    (mentionsPrivacy && (mentionsUnsigned || mentionsRightClick)) ||
+    (mentionsRightClick && installContext)
+  );
+}
+
+function stripMacInstallParagraphs(text) {
+  return text
+    .split(/\n{2,}/)
+    .filter((block) => !isMacInstallBoilerplate(block))
+    .join("\n\n");
+}
+
 function cleanReleaseNotes(raw) {
   if (!raw) return "";
   let text = String(raw).replace(/\r\n/g, "\n").trim();
@@ -131,7 +182,9 @@ function cleanReleaseNotes(raw) {
 
   // Drop only the leading auto-built boilerplate; keep the rest of the release markdown.
   text = text.replace(BOILERPLATE_PARA_RE, "").replace(/^\s*\n+/, "").trim();
-  text = text.replace(/\n{3,}/g, "\n\n").trim();
+  text = stripMacGatekeeperSections(text);
+  text = stripMacInstallParagraphs(text);
+  text = text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   return text;
 }
 
@@ -240,9 +293,14 @@ function renderDownloads(classified) {
           return `<a class="btn btn--download" href="${escapeHtml(asset.browser_download_url)}" aria-label="Download for ${escapeHtml(FAMILY_LABELS[f] || f)} (${escapeHtml(option)})">${icon}<span class="btn__label">${escapeHtml(option)}</span></a>`;
         })
         .join("");
+      const note =
+        family === "mac"
+          ? `<p class="fine fine--caveat">${escapeHtml(MAC_INSTALL_NOTE)}</p>`
+          : "";
       return `<section class="dl-section" data-os="${family}" aria-label="${escapeHtml(label)}">
   <h3 class="dl-section__title">${escapeHtml(label)}</h3>
   <div class="dl-section__btns">${buttons}</div>
+  ${note}
 </section>`;
     })
     .join("");
