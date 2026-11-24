@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Releases • Advtage</title>
-  <meta name="description" content="Download any public Advtage build for Windows, Mac, or Linux and read its patch notes." />
+  <meta name="description" content="Public Advtage builds for Windows, Mac, and Linux, with patch notes." />
   <meta property="og:title" content="Advtage Releases" />
-  <meta property="og:description" content="Download any public Advtage build for Windows, Mac, or Linux and read its patch notes." />
+  <meta property="og:description" content="Public Advtage builds for Windows, Mac, and Linux, with patch notes." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/adv-die.png" />
   <link rel="icon" href="assets/adv-die.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/adv-die.png" />
-  <meta name="color-scheme" content="dark light" />
-  <script>(function(){document.documentElement.classList.add("js");try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
+  <meta name="color-scheme" content="dark" />
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -39,15 +39,6 @@
             <span>Donate</span>
           </a>
         </nav>
-        <label class="theme-pick">
-          <svg class="theme-pick__icon lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>
-          <span class="theme-pick__label">Theme</span>
-          <select id="theme-select" class="theme-pick__select" aria-label="Color theme">
-            <option value="system">System</option>
-            <option value="advtage-dark">Advtage Dark</option>
-            <option value="advtage-light">Advtage Light</option>
-          </select>
-        </label>
       </div>
     </div>
   </header>
@@ -57,10 +48,7 @@
       <div class="page-head__in">
         <h1 class="page-head__title">Releases</h1>
         <p class="page-head__lede">
-          Every public build of Advtage with its patch notes. Each one lists the installers it shipped with (Windows, Mac, and Linux where available), and older versions stay here if you need to roll back.
-        </p>
-        <p class="page-head__note">
-          Mac builds are unsigned (not notarized). First open may require right-click → Open or an allow in System Settings → Privacy &amp; Security.
+          Public builds, with patch notes and the installers that shipped with each one.
         </p>
       </div>
     </section>
@@ -89,7 +77,6 @@
     </div>
   </footer>
 
-  <script src="theme.js"></script>
   <script src="os-icons.js"></script>
   <script src="releases.js"></script>
 </body>

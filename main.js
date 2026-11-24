@@ -46,6 +46,8 @@ const FAMILY_LABELS = {
   mac: "Mac",
   linux: "Linux",
 };
+const MAC_INSTALL_NOTE =
+  "Unsigned build. First launch: right-click → Open, or allow it in System Settings → Privacy &amp; Security.";
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
@@ -92,9 +94,14 @@ function renderDownloadButtons(classified) {
           downloadButtonHtml(asset.browser_download_url, option, f)
         )
         .join("");
+      const note =
+        family === "mac"
+          ? `<p class="fine fine--caveat" id="mac-caveat">${MAC_INSTALL_NOTE}</p>`
+          : "";
       return `<section class="dl-section" data-os="${family}" aria-label="${label}">
   <h2 class="dl-section__title">${label}</h2>
   <div class="dl-section__btns">${buttons}</div>
+  ${note}
 </section>`;
     })
     .join("");
@@ -140,7 +147,6 @@ function FetchError(kind, resetText) {
 
 async function wireDownload() {
   const versionLine = document.getElementById("version-line");
-  const caveat = document.getElementById("mac-caveat");
   try {
     const res = await fetch(RELEASES_API, {
       headers: { Accept: "application/vnd.github+json" },
@@ -157,7 +163,6 @@ async function wireDownload() {
       renderDownloadButtons([]);
       const safeVersion = String(version).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
       versionLine.innerHTML = `<span class="state-msg">Latest: v${safeVersion} has no installers attached yet. <a href="${RELEASES_PAGE}">See all releases on GitHub</a>.</span>`;
-      if (caveat) caveat.hidden = true;
       return;
     }
 
@@ -174,12 +179,9 @@ async function wireDownload() {
         ? `Latest: v${version} • ${bits.join(" · ")}`
         : `Latest: v${version}`
       : "Latest public build";
-
-    if (caveat) caveat.hidden = !hasMac;
   } catch (err) {
     console.warn(err);
     renderDownloadButtons([]);
-    // Keep the Mac caveat visible: visitors may still download a Mac build from GitHub.
     if (err && err.kind === "rate") {
       versionLine.innerHTML = `<span class="state-msg">GitHub's limit on API requests from your network has been reached${err.resetText ? `; it resets at ${err.resetText}` : ""}, so the installer list can't load right now. <a href="${RELEASES_LATEST}">Open the latest release on GitHub</a> to download directly.</span>`;
     } else {

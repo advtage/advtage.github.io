@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Socials • Advtage</title>
-  <meta name="description" content="Find Advtage on Discord, YouTube, Instagram, X, TikTok, and Reddit, support it on Ko-fi, or grab the latest release." />
+  <meta name="description" content="Advtage on Discord, YouTube, Instagram, X, TikTok, Reddit, and Ko-fi, plus downloads." />
   <meta property="og:title" content="Advtage Socials" />
-  <meta property="og:description" content="Find Advtage on Discord, YouTube, Instagram, X, TikTok, and Reddit, support it on Ko-fi, or grab the latest release." />
+  <meta property="og:description" content="Advtage on Discord, YouTube, Instagram, X, TikTok, Reddit, and Ko-fi, plus downloads." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/adv-die.png" />
   <link rel="icon" href="assets/adv-die.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/adv-die.png" />
-  <meta name="color-scheme" content="dark light" />
-  <script>(function(){document.documentElement.classList.add("js");try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
+  <meta name="color-scheme" content="dark" />
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body class="page-socials">
@@ -39,15 +39,6 @@
             <span>Donate</span>
           </a>
         </nav>
-        <label class="theme-pick">
-          <svg class="theme-pick__icon lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>
-          <span class="theme-pick__label">Theme</span>
-          <select id="theme-select" class="theme-pick__select" aria-label="Color theme">
-            <option value="system">System</option>
-            <option value="advtage-dark">Advtage Dark</option>
-            <option value="advtage-light">Advtage Light</option>
-          </select>
-        </label>
       </div>
     </div>
   </header>
@@ -58,7 +49,7 @@
         <header class="lt__profile">
           <img class="lt__avatar" src="assets/adv-die.png" alt="" width="88" height="88" />
           <h1 class="lt__name">Advtage</h1>
-          <p class="lt__bio">Where to find Advtage online: the Discord community, our social accounts, donations, and every release.</p>
+          <p class="lt__bio">Discord, social accounts, Ko-fi, and downloads.</p>
         </header>
 
         <ul class="lt__links">
@@ -133,7 +124,6 @@
     </div>
   </footer>
 
-  <script src="theme.js"></script>
   <script>
     document.getElementById("year").textContent = String(new Date().getFullYear());
   </script>

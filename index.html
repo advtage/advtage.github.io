@@ -4,15 +4,15 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Advtage • Free D&amp;D 5.5e virtual tabletop</title>
-  <meta name="description" content="Advtage is a free, ad-free D&amp;D 5.5e virtual tabletop for Windows, Mac, and Linux. Host from your computer, send players a peer-to-peer join link, and keep your campaign files on your machine." />
+  <meta name="description" content="Free D&amp;D 5.5e virtual tabletop for Windows, Mac, and Linux. Host from your computer. Players join in a browser from a Cloudflare tunnel link, or a local address if that isn't available. Campaigns are saved in Documents/Advtage. No account and no ads." />
   <meta property="og:title" content="Advtage: run your D&amp;D 5.5e table from your own computer" />
-  <meta property="og:description" content="Free, ad-free D&amp;D 5.5e virtual tabletop for Windows, Mac, and Linux. Players join from a browser link; your campaign files stay on your machine." />
+  <meta property="og:description" content="Free D&amp;D 5.5e virtual tabletop for Windows, Mac, and Linux. Host from your computer. Players join in a browser from a Cloudflare tunnel link, or a local address if that isn't available. Campaigns are saved in Documents/Advtage. No account and no ads." />
   <meta property="og:type" content="website" />
   <meta property="og:image" content="assets/adv-die.png" />
   <link rel="icon" href="assets/adv-die.png" type="image/png" />
   <link rel="apple-touch-icon" href="assets/adv-die.png" />
-  <meta name="color-scheme" content="dark light" />
-  <script>(function(){document.documentElement.classList.add("js");try{var p=localStorage.getItem("advtage.themePreference");if(p!=="advtage-dark"&&p!=="advtage-light")p="system";var t=p==="system"?(matchMedia("(prefers-color-scheme: light)").matches?"advtage-light":"advtage-dark"):p;document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","advtage-dark");}})();</script>
+  <meta name="color-scheme" content="dark" />
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -39,15 +39,6 @@
             <span>Donate</span>
           </a>
         </nav>
-        <label class="theme-pick">
-          <svg class="theme-pick__icon lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></svg>
-          <span class="theme-pick__label">Theme</span>
-          <select id="theme-select" class="theme-pick__select" aria-label="Color theme">
-            <option value="system">System</option>
-            <option value="advtage-dark">Advtage Dark</option>
-            <option value="advtage-light">Advtage Light</option>
-          </select>
-        </label>
       </div>
     </div>
   </header>
@@ -58,7 +49,7 @@
         <div class="hero__text">
           <h1 class="hero__title">Run your D&amp;D 5.5e table from your own computer.</h1>
           <p class="hero__lede">
-            Advtage is a free, ad-free virtual tabletop for DMs on Windows, Mac, and Linux. You host the session, players join from a peer-to-peer browser link, and there's no server to pay for. Your campaign files stay on your machine.
+            A free D&amp;D 5.5e virtual tabletop you run on your computer (Windows, Mac, or Linux). Host a session and send players the join link. They open it in a browser. The link is a Cloudflare quick tunnel by default, or a local address if the tunnel isn't up. Campaigns are saved in Documents/Advtage. The app doesn't use accounts or ads.
           </p>
 
           <div class="actions">
@@ -76,70 +67,9 @@
 
           <p class="version" id="version-line"><span class="skel skel--line js-only" aria-hidden="true"></span><span class="sr-only">Checking GitHub for the latest version</span></p>
           <noscript><p class="state-msg">Scripts are turned off, so this page can't list the installers for each system. <a href="https://github.com/advtage/advtage.github.io/releases/latest">Open the latest release on GitHub</a> and pick the file for your computer.</p></noscript>
-          <p class="fine">Installs to your user account <span class="mid">•</span> <a class="fine__link" href="releases.html">Older versions and patch notes</a></p>
-          <p class="fine fine--caveat" id="mac-caveat">
-            Mac builds are unsigned (not Apple Developer ID signed or notarized).
-            First launch may need right-click → Open, or allow in System Settings → Privacy &amp; Security.
-          </p>
+          <p class="fine"><a class="fine__link" href="releases.html">Older versions and patch notes</a></p>
         </div>
         <div class="hero__art" aria-hidden="true"><img src="assets/adv-die.png" alt="" width="320" height="320" /></div>
-      </div>
-    </section>
-
-    <section class="how" aria-label="How a session starts">
-      <div class="how__in">
-        <div class="how__head">
-          <h2 class="how__title">How a session starts</h2>
-          <p class="how__lede">Three steps from opening the app to players at the table.</p>
-        </div>
-        <ol class="how__steps">
-          <li class="how-step">
-            <span class="how-step__n" aria-hidden="true">1</span>
-            <div class="how-step__body">
-              <h3 class="how-step__title">Host on your machine</h3>
-              <p class="how-step__text">Open Advtage and start a session. The table runs on your computer.</p>
-            </div>
-          </li>
-          <li class="how-step">
-            <span class="how-step__n" aria-hidden="true">2</span>
-            <div class="how-step__body">
-              <h3 class="how-step__title">Send the join link</h3>
-              <p class="how-step__text">Share the peer-to-peer link with your players. They open it in a browser, with nothing to install.</p>
-              <div class="how-demo" aria-hidden="true">
-                <span class="how-demo__label">Join link</span>
-                <code class="how-demo__url">https://…/join/&lt;session&gt;</code>
-              </div>
-            </div>
-          </li>
-          <li class="how-step">
-            <span class="how-step__n" aria-hidden="true">3</span>
-            <div class="how-step__body">
-              <h3 class="how-step__title">Pick up next time</h3>
-              <p class="how-step__text">Campaign files are saved on your disk, so the next session starts where the last one ended.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <section class="features" aria-label="Product features">
-      <div class="features__in">
-        <article class="feature">
-          <h2 class="feature__title">Players join from a browser</h2>
-          <p class="feature__text">A session link is all they need. No player accounts and no downloads on their side.</p>
-        </article>
-        <article class="feature">
-          <h2 class="feature__title">Your files, on your disk</h2>
-          <p class="feature__text">Maps, notes, and campaign data are stored locally by default. Nothing has to be uploaded to a host you don't control.</p>
-        </article>
-        <article class="feature">
-          <h2 class="feature__title">Windows, Mac, and Linux</h2>
-          <p class="feature__text">A Windows x64 installer, Mac builds for Apple Silicon and Intel, and Linux as an AppImage or .deb. Every version is on the releases page.</p>
-        </article>
-        <article class="feature">
-          <h2 class="feature__title">Free, with no ads</h2>
-          <p class="feature__text">No subscription and no per-session server bill. If you want to support development, there's a Ko-fi.</p>
-        </article>
       </div>
     </section>
 
@@ -225,7 +155,6 @@
     </div>
   </footer>
 
-  <script src="theme.js"></script>
   <script src="os-icons.js"></script>
   <script src="main.js"></script>
 </body>
