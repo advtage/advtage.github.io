@@ -333,6 +333,13 @@ function renderRelease(release, isLatest) {
       return "Windows";
     }))];
     metaParts.push(`<span>${escapeHtml(platformNames.join(" · "))}</span>`);
+    const totalDownloads = classified.reduce(
+      (sum, item) => sum + (Number(item.asset.download_count) || 0),
+      0
+    );
+    metaParts.push(
+      `<span>${escapeHtml(totalDownloads)} installer download${totalDownloads === 1 ? "" : "s"}</span>`
+    );
   }
 
   const notes = notesText
