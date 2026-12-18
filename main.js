@@ -5,6 +5,15 @@ const RELEASES_LATEST =
 const RELEASES_PAGE =
   "https://github.com/advtage/advtage.github.io/releases";
 const SIG_RE = /\.sig$/i;
+const INSTALLER_VERSION_RE = /^Advtage_(\d+\.\d+\.\d+(?:[-+][^_]+)?)_/i;
+
+function assetVersion(assets) {
+  for (const asset of assets || []) {
+    const match = INSTALLER_VERSION_RE.exec(asset.name || "");
+    if (match) return match[1];
+  }
+  return "";
+}
 const OS_ICONS = window.ADVTAGE_OS_ICONS || {};
 
 const PLATFORM_SPECS = [
@@ -188,7 +197,11 @@ async function wireDownload() {
     }
     const data = await res.json();
     const classified = classifyAssets(data.assets);
-    const version = (data.tag_name || "").replace(/^app-v/, "") || data.name || "";
+    const version =
+      assetVersion(data.assets) ||
+      (data.tag_name || "").replace(/^app-v/, "") ||
+      data.name ||
+      "";
 
     if (!classified.length) {
       renderDownloadButtons([]);
