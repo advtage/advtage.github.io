@@ -51,6 +51,11 @@ const HEADING_RE = /^(#{1,6})\s+(.*)$/;
 const GATEKEEPER_HEADING_RE = /macOS\s+Gatekeeper/i;
 const MAC_INSTALL_NOTE =
   "Unsigned build. First launch: right-click → Open, or allow it in System Settings → Privacy & Security.";
+const MAC_ADHOC_NOTE_BEFORE =
+  "Ad-hoc signed, not notarized. If macOS says Advtage is damaged, drag it into Applications, run ";
+const MAC_ADHOC_COMMAND = "xattr -cr /Applications/Advtage.app";
+const MAC_ADHOC_NOTE_AFTER =
+  " in Terminal, then open it again. You can also use Open Anyway in System Settings → Privacy & Security.";
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
 
@@ -61,6 +66,23 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
+}
+
+function macNoteIsAdHoc(body) {
+  return /ad-hoc|ad hoc|adhoc|xattr/i.test(String(body || ""));
+}
+
+function macInstallNoteHtml(body) {
+  if (macNoteIsAdHoc(body)) {
+    return (
+      escapeHtml(MAC_ADHOC_NOTE_BEFORE) +
+      "<code>" +
+      escapeHtml(MAC_ADHOC_COMMAND) +
+      "</code>" +
+      escapeHtml(MAC_ADHOC_NOTE_AFTER)
+    );
+  }
+  return escapeHtml(MAC_INSTALL_NOTE);
 }
 
 function rateLimitInfo(res) {
@@ -159,12 +181,35 @@ function isMacInstallBoilerplate(block) {
   const mentionsNotarized = /\bnotari[sz]ed\b/.test(lower);
   const mentionsPrivacy = /privacy\s*(?:&|and)\s*security|system settings/.test(lower);
   const mentionsRightClick = /right-click\s*(?:→|->|>)\s*open/.test(lower);
+  const mentionsXattr = /\bxattr\b/.test(lower);
+  const mentionsAdHoc = /\b(?:ad-hoc|ad hoc|adhoc)\b/.test(lower);
+  const mentionsGatekeeper = /\bgatekeeper\b/.test(lower);
+  const mentionsDamaged = /\bdamaged\b/.test(lower);
+  const mentionsOpenAnyway = /\bopen anyway\b/.test(lower);
   const installContext = /first launch|first open|may require|may need|install/.test(lower);
+
+  if (mentionsXattr) return true;
+  if (
+    mentionsAdHoc &&
+    (mentionsGatekeeper ||
+      mentionsNotarized ||
+      mentionsDamaged ||
+      mentionsOpenAnyway)
+  ) {
+    return true;
+  }
 
   return (
     (mentionsUnsigned && mentionsNotarized) ||
+    (mentionsOpenAnyway && mentionsPrivacy) ||
     (mentionsPrivacy && (mentionsUnsigned || mentionsRightClick)) ||
     (mentionsRightClick && installContext)
+  );
+}
+
+function stripXattrCodeBlocks(text) {
+  return text.replace(/```[^\n]*\n[\s\S]*?```/g, (block) =>
+    /xattr/i.test(block) ? "" : block
   );
 }
 
@@ -183,6 +228,7 @@ function cleanReleaseNotes(raw) {
   // Drop only the leading auto-built boilerplate; keep the rest of the release markdown.
   text = text.replace(BOILERPLATE_PARA_RE, "").replace(/^\s*\n+/, "").trim();
   text = stripMacGatekeeperSections(text);
+  text = stripXattrCodeBlocks(text);
   text = stripMacInstallParagraphs(text);
   text = text.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
   return text;
@@ -280,7 +326,7 @@ function groupByFamily(classified) {
   })).filter((group) => group.items.length);
 }
 
-function renderDownloads(classified) {
+function renderDownloads(classified, body) {
   if (!classified.length) {
     return `<p class="release__downloads-empty">This release has no installers attached.</p>`;
   }
@@ -295,7 +341,7 @@ function renderDownloads(classified) {
         .join("");
       const note =
         family === "mac"
-          ? `<p class="fine fine--caveat">${escapeHtml(MAC_INSTALL_NOTE)}</p>`
+          ? `<p class="fine fine--caveat">${macInstallNoteHtml(body)}</p>`
           : "";
       return `<section class="dl-section" data-os="${family}" aria-label="${escapeHtml(label)}">
   <h3 class="dl-section__title">${escapeHtml(label)}</h3>
@@ -346,7 +392,7 @@ function renderRelease(release, isLatest) {
     ? `<div class="release__notes">${renderMarkdownLite(notesText)}</div>`
     : `<p class="release__notes release__notes--empty">No patch notes for this release.</p>`;
 
-  const downloads = renderDownloads(classified);
+  const downloads = renderDownloads(classified, release.body);
   const githubFallback = classified.length
     ? ""
     : `<a class="actions__alt" href="${escapeHtml(release.html_url)}" target="_blank" rel="noopener noreferrer">See this release's files on GitHub</a>`;
