@@ -55,13 +55,8 @@ const FAMILY_LABELS = {
   mac: "Mac",
   linux: "Linux",
 };
-const MAC_INSTALL_NOTE =
-  "Unsigned build. First launch: right-click → Open, or allow it in System Settings → Privacy & Security.";
-const MAC_ADHOC_NOTE_BEFORE =
-  "Ad-hoc signed, not notarized. If macOS says Advtage is damaged, drag it into Applications, run ";
-const MAC_ADHOC_COMMAND = "xattr -cr /Applications/Advtage.app";
-const MAC_ADHOC_NOTE_AFTER =
-  " in Terminal, then open it again. You can also use Open Anyway in System Settings → Privacy & Security.";
+const MAC_NOTE_LINK =
+  '<a class="fine__link" href="mac-note.html">See note</a>';
 
 function escapeHtml(value) {
   return String(value)
@@ -70,23 +65,6 @@ function escapeHtml(value) {
     .replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;")
     .replace(/'/g, "&#39;");
-}
-
-function macNoteIsAdHoc(body) {
-  return /ad-hoc|ad hoc|adhoc|xattr/i.test(String(body || ""));
-}
-
-function macInstallNoteHtml(body) {
-  if (macNoteIsAdHoc(body)) {
-    return (
-      escapeHtml(MAC_ADHOC_NOTE_BEFORE) +
-      "<code>" +
-      escapeHtml(MAC_ADHOC_COMMAND) +
-      "</code>" +
-      escapeHtml(MAC_ADHOC_NOTE_AFTER)
-    );
-  }
-  return escapeHtml(MAC_INSTALL_NOTE);
 }
 
 document.getElementById("year").textContent = String(new Date().getFullYear());
@@ -118,7 +96,7 @@ function groupByFamily(classified) {
   })).filter((group) => group.items.length);
 }
 
-function renderDownloadButtons(classified, body) {
+function renderDownloadButtons(classified) {
   const root = document.getElementById("download-row");
   if (!root) return;
 
@@ -136,7 +114,7 @@ function renderDownloadButtons(classified, body) {
         .join("");
       const note =
         family === "mac"
-          ? `<p class="fine fine--caveat" id="mac-caveat">${macInstallNoteHtml(body)}</p>`
+          ? `<p class="fine fine--caveat" id="mac-caveat">${MAC_NOTE_LINK}</p>`
           : "";
       return `<section class="dl-section" data-os="${family}" aria-label="${label}">
   <h2 class="dl-section__title">${label}</h2>
@@ -216,7 +194,7 @@ async function wireDownload() {
     if (hasMac) bits.push("Mac");
     if (classified.some((c) => c.family === "linux")) bits.push("Linux");
 
-    renderDownloadButtons(classified, data.body);
+    renderDownloadButtons(classified);
 
     versionLine.textContent = version
       ? bits.length
