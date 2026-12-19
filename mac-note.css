@@ -1,0 +1,43 @@
+/* ---------------- Mac note (hidden page) ---------------- */
+.mac-note__in {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--pad) clamp(3rem, 6vw, 4.5rem);
+}
+.mac-note__body {
+  max-width: 42rem;
+  color: var(--ink-2);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+.mac-note__title {
+  margin: 0 0 0.6rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.mac-note__title:not(:first-child) { margin-top: 1.75rem; }
+.mac-note__body p { margin: 0 0 0.75rem; }
+.mac-note__steps {
+  margin: 0 0 0.75rem;
+  padding-left: 1.25rem;
+}
+.mac-note__steps li { margin: 0.3rem 0; }
+.mac-note__body code {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  color: var(--ink);
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 2px;
+  padding: 0.1rem 0.35rem;
+  overflow-wrap: anywhere;
+}
+.mac-note__body a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line-2);
+}
+.mac-note__body a:hover { border-bottom-color: var(--accent); }
+.mac-note__back { margin: 2rem 0 0; }
