@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Mac install note • Advtage</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="assets/adv-die.png" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/adv-die.png" />
+  <meta name="color-scheme" content="dark" />
+  <script>document.documentElement.classList.add("js");</script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip" href="#mac-note">Skip to note</a>
+
+  <header class="nav">
+    <div class="nav__in">
+      <a class="brand" href="index.html" aria-label="Advtage home">
+        <img class="brand__icon" src="assets/adv-die.png" alt="" width="30" height="30" />
+        <span class="brand__name">Advtage</span>
+      </a>
+      <div class="nav__right">
+        <nav class="nav__links" aria-label="Primary">
+          <a class="nav-link" href="releases.html">
+            <svg class="nav-link__icon lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"/><path d="M12 22V12"/><polyline points="3.29 7 12 12 20.71 7"/><path d="m7.5 4.27 9 5.15"/></svg>
+            <span>Releases</span>
+          </a>
+          <a class="nav-link" href="socials.html">
+            <svg class="nav-link__icon lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></svg>
+            <span>Socials</span>
+          </a>
+          <a class="nav-link" href="https://ko-fi.com/advtage" target="_blank" rel="noopener noreferrer">
+            <svg class="nav-link__icon lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/></svg>
+            <span>Donate</span>
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="page-head__in">
+        <h1 class="page-head__title">Mac install note</h1>
+        <p class="page-head__lede">
+          How to open Advtage on a Mac when macOS blocks the first launch.
+        </p>
+      </div>
+    </section>
+
+    <section class="mac-note" aria-label="Mac install note">
+      <div class="mac-note__in" id="mac-note">
+        <div class="mac-note__body">
+          <h2 class="mac-note__title">Ad-hoc signed build</h2>
+          <p>
+            Advtage for Mac is ad-hoc signed, but not notarized. If macOS says Advtage is damaged, do this:
+          </p>
+          <ol class="mac-note__steps">
+            <li>Drag Advtage into Applications.</li>
+            <li>Open Terminal and run: <code>xattr -cr /Applications/Advtage.app</code></li>
+            <li>Open Advtage again.</li>
+          </ol>
+          <p>
+            You can also use Open Anyway in System Settings → Privacy &amp; Security.
+          </p>
+
+          <h2 class="mac-note__title">Unsigned build</h2>
+          <p>
+            If an older build is unsigned, right-click Advtage and choose Open, or allow it in System Settings → Privacy &amp; Security.
+          </p>
+
+          <p class="mac-note__back">
+            <a class="fine__link" href="index.html">Back to downloads</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="foot__in">
+      <span>&copy; <span id="year"></span> Advtage</span>
+      <div class="foot__links">
+        <a href="releases.html">Releases</a>
+        <a href="socials.html">Socials</a>
+        <a href="https://ko-fi.com/advtage" target="_blank" rel="noopener noreferrer">Donate</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>document.getElementById("year").textContent = String(new Date().getFullYear());</script>
+</body>
+</html>
